@@ -1,5 +1,8 @@
 ## Hi there 👋
 
+- 🌱 I’m a beginner, currently learning how to code in Python.
+
+
 <!--
 **CrazyCodeWolf/CrazyCodeWolf** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
