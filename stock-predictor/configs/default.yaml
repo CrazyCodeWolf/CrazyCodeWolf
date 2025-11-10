@@ -1,0 +1,31 @@
+ project_name: stock_predictor
+ seed: 2025
+ device: cpu
+ num_workers: 4
+ batch:
+   size: 256
+   gradient_accumulation: 1
+ data:
+   duckdb_path: db/market.duckdb
+   feature_store_path: data/features
+   artifacts_path: data/artifacts
+   raw_path: data/raw
+   manifest_path: ${data.artifacts_path}/feature_manifest.json
+ mlflow:
+   tracking_uri: file:${data.artifacts_path}/mlruns
+   experiment_name: two_stage_stock_prediction
+ logging:
+   level: INFO
+   rich: true
+ train:
+   epochs_model_a: 20
+   epochs_model_b: 30
+   patience: 5
+   lr_model_a: 1e-3
+   lr_model_b: 5e-4
+   weight_decay: 1e-5
+   teacher_temperature: 1.0
+   replay_buffer_fraction: 0.1
+ evaluation:
+   horizons: ["1h", "6h", "1d"]
+   embargo_hours: 24

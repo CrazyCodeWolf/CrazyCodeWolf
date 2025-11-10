@@ -1,0 +1,65 @@
+ [tool.poetry]
+ name = "stock-predictor"
+ version = "0.1.0"
+ description = "Two-stage NASDAQ-focused stock prediction system with DuckDB-backed data store."
+ authors = ["Your Name <you@example.com>"]
+ readme = "README.md"
+ packages = [{ include = "src" }]
+
+ [tool.poetry.dependencies]
+ python = "3.11.*"
+ pandas = "^2.2.3"
+ numpy = "^2.1.3"
+ scipy = "^1.14.1"
+ statsmodels = "^0.14.4"
+ duckdb = "^1.1.3"
+ pyarrow = "^18.1.0"
+ polars = "^1.14.0"
+ sqlalchemy = "^2.0.36"
+ yfinance = "^0.2.48"
+ pytz = "^2024.2"
+ joblib = "^1.4.2"
+ scikit-learn = "^1.5.2"
+ lightgbm = "^4.5.0"
+ torch = { version = "^2.5.1", extras = ["cpu"] }
+ torchvision = "^0.20.1"
+ torchaudio = "^2.5.1"
+ tensorboard = "^2.18.0"
+ typer = { extras = ["all"], version = "^0.12.5" }
+ hydra-core = "^1.3.2"
+ omegaconf = "^2.3.0"
+ mlflow = "^2.17.0"
+ rich = "^13.9.3"
+ click = "^8.1.7"
+ tqdm = "^4.66.5"
+ python-dateutil = "^2.9.0.post0"
+
+ [tool.poetry.group.dev.dependencies]
+ pytest = "^8.3.3"
+ pytest-cov = "^5.0.0"
+ black = "^24.10.0"
+ isort = "^5.13.2"
+ ruff = "^0.6.8"
+ mypy = "^1.13.0"
+
+ [tool.black]
+ line-length = 100
+ target-version = ["py311"]
+
+ [tool.isort]
+ profile = "black"
+ line_length = 100
+
+ [tool.ruff]
+ line-length = 100
+ select = ["E", "F", "I", "B", "UP"]
+ ignore = ["E501"]
+
+ [tool.pytest.ini_options]
+ minversion = "7.0"
+ addopts = "-ra --strict-markers --strict-config --disable-warnings"
+ testpaths = ["tests"]
+
+ [build-system]
+ requires = ["poetry-core>=1.9.0"]
+ build-backend = "poetry.core.masonry.api"

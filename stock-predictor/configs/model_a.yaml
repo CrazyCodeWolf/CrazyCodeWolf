@@ -1,0 +1,31 @@
+ model:
+   type: "tcn"
+   input_size: null  # resolved at runtime from feature manifest
+   hidden_channels: [128, 128, 64]
+   kernel_size: 5
+   dropout: 0.1
+   num_heads: 3
+   lightgbm_params:
+     objective: "binary"
+     learning_rate: 0.05
+     max_depth: -1
+     num_leaves: 64
+     min_data_in_leaf: 50
+     feature_fraction: 0.8
+     bagging_fraction: 0.8
+     bagging_freq: 5
+     n_estimators: 600
+   calibration:
+     enabled: true
+     method: "isotonic"
+ training:
+   loss_weights:
+     "1h": 0.4
+     "6h": 0.3
+     "1d": 0.3
+   pos_weight: 1.0
+   label_smoothing: 0.01
+   max_grad_norm: 2.0
+   early_stopping_rounds: 50
+ outputs:
+   horizons: ["1h", "6h", "1d"]

@@ -1,0 +1,29 @@
+ model:
+   type: "mlp_reg"
+   hidden_dims: [256, 128, 64]
+   dropout: 0.1
+   activation: "gelu"
+   lightgbm_params:
+     objective: "quantile"
+     alpha: 0.5
+     learning_rate: 0.04
+     num_leaves: 65
+     min_data_in_leaf: 40
+     feature_fraction: 0.7
+     bagging_fraction: 0.7
+     bagging_freq: 3
+     n_estimators: 800
+   quantile_levels: [0.1, 0.5, 0.9]
+   distillation:
+     include_probs: true
+     include_logits: true
+     include_embeddings: true
+     temperature: 1.0
+ training:
+   loss: "huber"
+   delta: 1.0
+   max_grad_norm: 2.0
+   label_scaling: "standard"
+   early_stopping_rounds: 75
+ outputs:
+   horizons: ["1h", "6h", "1d"]
